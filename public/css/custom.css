@@ -1,0 +1,10 @@
+/* Custom overrides for evolarjun/markdown-live-preview (local branch) */
+
+@media print {
+  .markdown-body .mermaid svg {
+    width: var(--mermaid-natural-width, 100%) !important;
+    max-width: 100% !important;
+    max-height: 120mm !important;
+    height: auto !important;
+  }
+}
