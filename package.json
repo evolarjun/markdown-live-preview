@@ -1,7 +1,7 @@
 {
   "name": "markdown-live-preview",
   "version": "1.0.0",
-  "description": "[Markdown Live Preview](https://markdownlivepreview.com/) is a tiny web tool to preview Markdown formatted text.",
+  "description": "[Markdown Live Preview](https://evolarjun.github.io/markdown-live-preview/) is a tiny web tool to preview Markdown formatted text.",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",

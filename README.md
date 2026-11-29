@@ -1,6 +1,6 @@
 # Markdown Live Preview
 
-[Markdown Live Preview](https://markdownlivepreview.com/) is a tiny web tool to preview Markdown formatted text.
+[Markdown Live Preview](https://evolarjun.github.io/markdown-live-preview/) is a tiny web tool to preview Markdown formatted text.
 
 ## Setup
 
