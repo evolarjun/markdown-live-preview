@@ -1,5 +1,9 @@
 /* Custom overrides for evolarjun/markdown-live-preview (local branch) */
 
+#export-jira-button {
+  margin-left: 16px;
+}
+
 @media print {
   .markdown-body .mermaid svg {
     width: var(--mermaid-natural-width, 100%) !important;

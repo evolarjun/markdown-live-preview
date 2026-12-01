@@ -1,3 +1,6 @@
+import * as monaco from 'monaco-editor';
+import { markdownToJira } from './jira.js';
+
 const getSvgNaturalWidth = (svg) => {
     const inlineMaxWidth = parseFloat(svg.style.maxWidth);
     if (Number.isFinite(inlineMaxWidth) && inlineMaxWidth > 0) {
@@ -22,6 +25,36 @@ const syncMermaidPrintSizes = () => {
     }
 };
 
+const setupExportJiraButton = () => {
+    const button = document.querySelector('#export-jira-button');
+    const label = button?.querySelector('a');
+    if (!button || !label) {
+        return;
+    }
+
+    let resetTimer = null;
+
+    button.addEventListener('click', (event) => {
+        event.preventDefault();
+        const model = monaco.editor.getModels()[0];
+        const markdown = model ? model.getValue() : '';
+        const jiraText = markdownToJira(markdown);
+
+        navigator.clipboard.writeText(jiraText).then(() => {
+            if (resetTimer) {
+                clearTimeout(resetTimer);
+            }
+            label.textContent = 'Copied!';
+            resetTimer = setTimeout(() => {
+                label.textContent = 'Export Jira';
+                resetTimer = null;
+            }, 1000);
+        }).catch(() => {
+            window.alert('Unable to copy Jira markup to clipboard.');
+        });
+    });
+};
+
 const initCustomizations = () => {
     const output = document.querySelector('#output');
     if (output) {
@@ -33,6 +66,7 @@ const initCustomizations = () => {
 
     window.addEventListener('beforeprint', syncMermaidPrintSizes);
     syncMermaidPrintSizes();
+    setupExportJiraButton();
 };
 
 if (document.readyState === 'loading') {
