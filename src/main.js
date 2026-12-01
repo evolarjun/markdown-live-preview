@@ -130,7 +130,7 @@ This web site is using ${"`"}markedjs/marked${"`"}.
         });
 
         editor.onDidScrollChange((e) => {
-            if (!scrollBarSync) {
+            if (!scrollBarSync || window.__syncingFromPreview) {
                 return;
             }
 
